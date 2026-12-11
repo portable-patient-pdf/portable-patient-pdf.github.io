@@ -12,7 +12,7 @@ Patient PDF</h1>
 <p>This page is for programs and AI agents that have been given a
 Portable Patient PDF. People may prefer <a href="../about/">About the
 format</a>. The full rules are in the <a
-href="../spec/2/">specification</a>.</p>
+href="../spec/1/">specification</a>.</p>
 <p>A Portable Patient PDF is a PDF/A-3 file about one patient. Its pages
 are a summary for a person. The same record is attached inside the PDF
 as data. <strong>The attachments hold more than the pages: read
@@ -21,9 +21,10 @@ them.</strong></p>
 <p>Parse the PDF. It is a Portable Patient PDF when its embedded files
 include <code>ppp-manifest.json</code>, or its XMP metadata declares
 <code>ppp:DocumentType</code> in the namespace
-<code>urn:ppp:pdfa:PatientDocument:2p0#</code>. Decide by parsing, not
+<code>urn:ppp:pdfa:PatientDocument#</code>. Decide by parsing, not
 by searching the file’s bytes: compressed metadata and object streams
 hide strings.</p>
+<p>Check the format major in the manifest. This guide covers PPP 1. If the XMP and manifest majors disagree, report the file as malformed. For a major your reader does not support, report that version and do not import the record.</p>
 <h2 id="extract-the-attachments">2. Extract the attachments</h2>
 <p>Any of these works. qpdf also opens files encrypted with an empty
 password.</p>
@@ -200,12 +201,5 @@ is correct.</li>
 <li>The file is about one patient. Do not combine it with another
 person’s record because the names look alike.</li>
 </ul>
-<h2 id="older-files">Older files</h2>
-<p>Files written by pre-release CareBrief builds use version 1:
-attachments <code>carebrief-fhir.json</code> and
-<code>carebrief-payload.json</code>, XMP namespace
-<code>urn:carebrief:v1:</code>. Version 1 is retired and not part of the
-specification, but the same steps work: extract the attachments and read
-the FHIR file.</p>
 </body>
 </html>

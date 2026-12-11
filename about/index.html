@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Portable Patient PDF</title>
+<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;line-height:1.5;color:#222}</style>
+</head>
+<body>
+<h1 id="portable-patient-pdf">Portable Patient PDF</h1>
+<p>A Portable Patient PDF is one file that a person can read and a
+program can load.</p>
+<p>Its pages are a health summary, written for whoever the patient is
+sending it to: a clinician, a family member, or an AI assistant. Inside
+the same file is the record behind those pages, as standard health data,
+and, when the patient chooses, copies of the original records.</p>
+<h2 id="who-it-is-for">Who it is for</h2>
+<p>The file belongs to the patient. The patient makes it, keeps it and
+decides who gets it, or someone does that for them: a parent, or a
+person who looks after them.</p>
+<p>Nothing about the format needs a server, an account or a particular
+app. Any PDF viewer shows the pages. Any program that reads PDF
+attachments can get the data out.</p>
+<h2 id="why-it-exists">Why it exists</h2>
+<p>A person’s health records are spread across hospital portals, labs
+and paper. When they need help, from a new doctor, a relative or an AI
+assistant, they end up retyping, screenshotting or forwarding stacks of
+documents.</p>
+<p>PDF is widely supported by patient portals, email programs, phones
+and printers. A Portable Patient PDF keeps that, and adds the data, so
+the next reader can use the record without retyping it.</p>
+<h2 id="what-is-in-a-file">What is in a file</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The pages</td>
+<td>The summary, in plain language. A short “About this document”
+section on the first or second page says everything else the file
+contains.</td>
+</tr>
+<tr>
+<td><code>ppp-data.fhir.json</code></td>
+<td>The record as data: an HL7 FHIR document built to the International
+Patient Summary, the format health systems use to exchange a patient
+summary.</td>
+</tr>
+<tr>
+<td><code>ppp-manifest.json</code></td>
+<td>What the file contains, how each original record is carried, and
+where each value came from.</td>
+</tr>
+<tr>
+<td><code>ppp-redaction.json</code></td>
+<td>How names and other details were hidden. Only in a redacted
+copy.</td>
+</tr>
+<tr>
+<td>Original records</td>
+<td>The patient’s own documents, such as lab reports and visit
+summaries, when the patient chose to include them.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="redacted-copies">Redacted copies</h2>
+<p>A patient can send a copy with their name and other identifying
+details replaced, for example to try an AI assistant without giving it
+their name. The first page says when a copy is redacted.</p>
+<p>Redaction here finds and replaces identifying text. It is not
+de-identification under the HIPAA Safe Harbor or Expert Determination
+methods, and the format never calls it that.</p>
+<h2 id="what-the-checksums-mean">What the checksums mean</h2>
+<p>The file stores checksums of its data attachments. When they match,
+the data attachments match the checksums stored in this file. Anyone who
+changes an attachment can also recompute its checksum. A match does not
+show who made the file, and it does not cover the pages, which can be
+edited without touching an attachment.</p>
+<h2 id="where-the-original-record-wins">Where the original record
+wins</h2>
+<p>The summary is drawn from the patient’s original records. Where the
+summary and an original record differ, the original record is correct,
+and the pages say so.</p>
+<h2 id="the-format">The format</h2>
+<ul>
+<li><a href="../spec/2/">Specification, version 2</a> (in draft)</li>
+<li><a href="../read/">How to read this file</a>, for programs and AI
+agents</li>
+<li><a
+href="https://github.com/portable-patient-pdf/portable-patient-pdf">Source</a></li>
+</ul>
+<p>The format is open: anyone may write or read it. The text of the
+specification is published under CC BY 4.0. It was started by Get Better
+Care, and CareBrief is the first app that writes it.</p>
+</body>
+</html>

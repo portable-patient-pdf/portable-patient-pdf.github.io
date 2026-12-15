@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Why I’m sharing this · Portable Patient PDF</title>
+<style>
+:root{font:100%/1.5 system-ui,sans-serif;color:#142f44;background:#f5f7f7;--accent:#006660;--rule:#c9d9dc}
+*{box-sizing:border-box}
+body{max-width:68rem;margin:auto;padding:1.4rem clamp(1rem,4vw,3rem) 2rem}
+nav,.row,header{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--rule);padding-bottom:1rem;font-size:.9rem}
+a,button{color:var(--accent);text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.045em;line-height:1.12;margin:2.2rem 0 .7rem}
+h2,label{font-size:1.16rem;font-weight:680}
+p{max-width:68ch}
+.small,nav,.hint{color:#435d6d;font-size:.94rem}
+.columns{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(1.5rem,4vw,3.5rem);margin:2rem 0}
+section{min-width:0}
+textarea,button{font:inherit}
+textarea{display:block;background:white;color:inherit;width:100%;min-height:9rem;padding:.85rem;margin:.6rem 0;border:1px solid #809eaa;border-radius:.5rem;resize:vertical}
+textarea::placeholder{color:#56707c}
+:focus-visible{outline:3px solid #0960b7;outline-offset:3px}
+button{cursor:pointer;font-weight:600;font-size:.91rem;border:1px solid #9fbebb;background:white;padding:.48rem .82rem;border-radius:1.5rem;min-height:2.65rem}
+button:hover:enabled{background:#e0f2ef;border-color:var(--accent)}
+button:disabled{cursor:default;background:#ecf0f1;color:#516971;border-color:#d8e0e2}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:.65rem 0 1.1rem}
+.empty{color:#516971;font-style:italic}
+.row.buttons{margin:.25rem 0 1rem}
+#clear{margin-left:auto}
+#example{background:var(--accent);color:white;border-color:transparent}
+#example:hover{background:#004943}
+[hidden]{display:none}
+.paper{border:1px solid var(--rule);border-top:5px solid var(--accent);background:white;padding:clamp(1rem,3vw,1.65rem);margin-bottom:1.3rem}
+header{text-transform:uppercase;letter-spacing:.07em;font-weight:700;font-size:.73rem;color:var(--accent);padding-bottom:.7rem;border-bottom:1px solid var(--rule);margin-bottom:1.1rem}
+header span:last-child{color:#9f401c}
+.note{margin:1.15rem 0;background:#e5f2f0;border-left:3px solid var(--accent);padding:.85rem 1rem}
+strong{color:var(--accent)}
+.preview{white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.note .preview{margin-top:.32rem}
+#data{margin:.4rem 0 .6rem}
+footer{border-top:1px solid var(--rule);padding-top:1.2rem}
+@media(max-width:46rem){.columns{grid-template-columns:1fr;margin:1.4rem 0}h1{margin-top:1.4rem}body{padding-top:1rem}}
+</style>
+</head>
+<body>
+<nav><a href="../index.html">Portable Patient PDF</a><span>John Tester · J24</span></nav>
+<main>
+<h1>Why I’m sharing this</h1>
+<p>Try a note in John’s fictional record. See what a person can read on the cover and what an assistant can find in the attached data.</p>
+<div class="columns">
+<section aria-labelledby="compose">
+<div class="row"><label id="compose" for="reason">Your note</label><span class="small">Optional</span></div>
+<textarea id="reason" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="privacy" placeholder="What would you like help with?" disabled></textarea>
+<p class="hint" id="privacy">Use made-up details only. This preview creates no file and sends nothing.</p>
+<noscript>Enable JavaScript to try the preview, or read the <a href="../../read/index.html#johns-request">worked example</a>.</noscript>
+<div class="row buttons">
+<button id="example" type="button" disabled>Try John’s note</button>
+<button id="clear" type="button" disabled>Clear note</button>
+</div>
+<p id="suggest">Add a sentence or two, then edit any words.</p>
+<div class="actions" role="group" aria-labelledby="suggest">
+<button type="button" data-text="I’d like a second opinion." disabled>+ Second opinion</button>
+<button type="button" data-text="I’d like the next steps in writing." disabled>+ In writing</button>
+<button type="button" data-text="I’d like an answer from this copy only." disabled>+ This copy only</button>
+</div>
+<p class="small">A note won’t hide anything. Review what’s included and what’s redacted separately. Anyone with the file could read your note.</p>
+</section>
+<section aria-label="Recipient preview">
+<div class="paper">
+<header><span>Cover preview</span><span>Fictional example</span></header>
+<h2>One result for review</h2>
+<p class="small">John Tester &nbsp; / &nbsp; December 15, 2026</p>
+<div class="note" hidden><strong>Why I’m sharing this</strong><p class="preview" id="cover" dir="auto"></p></div>
+<p>One glucose result in the attached data only. No original report included.</p>
+</div>
+<h2>What an assistant can read</h2>
+<p id="data" class="preview" dir="auto"></p>
+<p class="small">The question stays separate. John asks, “What was my glucose result on December 4?”</p>
+</section>
+</div>
+<footer><a href="../../read/index.html#johns-request">See the answer from the two J24 PDFs</a></footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const field = byId("reason");
+const suggestions = document.querySelectorAll("[data-text]");
+const sample = "I want my December 4 glucose result and its source from this copy only. I’m leaving medical decisions to my clinician.";
+function show() {
+    const text = field.value.trim();
+    for (const id of ["cover", "data"]) {
+        const line = byId(id);
+        line.textContent = text || "No note included.";
+        line.classList.toggle("empty", !text);
+    }
+    byId("cover").parentElement.hidden = !text;
+    byId("example").hidden = !!text;
+    byId("clear").disabled = !field.value;
+    for (const button of suggestions) button.disabled = text.includes(button.dataset.text);
+}
+function update(text) {
+    field.value = text;
+    show();
+    field.focus();
+    field.setSelectionRange(text.length, text.length);
+}
+field.disabled = byId("example").disabled = false;
+field.addEventListener("input", show);
+byId("clear").onclick = () => update("");
+byId("example").onclick = () => update(sample);
+for (const button of suggestions) {
+    button.onclick = () => update(field.value + (/\S$/.test(field.value) ? " " : "") + button.dataset.text);
+}
+window.addEventListener("pageshow", () => {field.value = ""; show();});
+show();
+</script>
+</body>
+</html>

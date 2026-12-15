@@ -1717,9 +1717,9 @@ carried as <code>not-shown</code>.</li>
 </ul></li>
 <li>The first page SHALL carry a notice naming the style and, when the
 alias data is incomplete or stale, saying so.</li>
-<li><strong>No shared identifiers.</strong> Two redacted files made from
-the same record SHALL NOT share any identifier, digest or exact
-timestamp. In a redacted style:
+<li><strong>Fresh export identity.</strong> A redacted file SHALL NOT
+reuse a record identifier, original source digest, or exact clinical
+timestamp as an export identifier. In a redacted style:
 <ul>
 <li>every identifier is fresh for that export: resource ids and
 <code>fullUrl</code>s, <code>Bundle.identifier</code>,
@@ -1731,7 +1731,11 @@ function, keyed or not. A derivation is acceptable only when its input
 includes a value that is new for each export and its key never leaves
 the device;</li>
 <li>digests of source documents are absent (7.4 item 2);</li>
-<li>dates and times are coarsened or absent as Appendix D lists.</li>
+<li>clinical dates and times are coarsened or absent as Appendix D
+lists;</li>
+<li>required export timestamps record the current export time. They are
+not identifiers. Independent writers can record the same clock value;
+fresh identifiers distinguish those exports.</li>
 </ul>
 This rule removes identifiers. It does not make files unmatchable. Two
 redacted files from one person can still be matched by their clinical
@@ -2251,10 +2255,8 @@ example above does.</p>
 <h2
 id="appendix-d.-allowed-departures-of-a-redacted-data-file-and-manifest">Appendix
 D. Allowed departures of a redacted data file and manifest</h2>
-<p>To be completed from research question F8 before the redacted path is
-built. Each row names something the profile or this specification
-requires in the <code>original</code> style, and what a redacted file
-does instead.</p>
+<p>Each row names what the profile or this specification requires for an
+original share and how a redacted share represents it.</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -2286,10 +2288,10 @@ does instead.</p>
 <td>—</td>
 </tr>
 <tr>
-<td><code>Bundle.timestamp</code>, <code>meta.lastUpdated</code> and
-other required instants</td>
-<td><em>(to settle: required as instants)</em></td>
-<td><em>(to settle)</em></td>
+<td><code>Bundle.timestamp</code> and export metadata</td>
+<td>The current export time. Omit inherited
+<code>meta.lastUpdated</code> and optional clinical instants.</td>
+<td>The export metadata</td>
 </tr>
 <tr>
 <td><code>Patient.identifier</code></td>
@@ -2309,9 +2311,13 @@ hospitals gave stay</td>
 <td>The redaction manifest</td>
 </tr>
 <tr>
-<td>Exact dates and instants in resources</td>
-<td>Coarsened to month and year</td>
-<td><em>(to settle)</em></td>
+<td>Exact clinical dates and instants</td>
+<td>Keep month precision where the element permits it. For an
+Observation whose effective dateTime requires day precision, represent
+the known month as an effectivePeriod with month-precision bounds and
+disclose the precision in a note. Omit other exact clinical instants and
+mark a required value as masked where the type permits it.</td>
+<td>The coarsened value, note, or data-absent-reason</td>
 </tr>
 <tr>
 <td><code>Provenance.recorded</code></td>
@@ -2350,8 +2356,7 @@ the source document was imported (its DocumentReference
 </tbody>
 </table>
 <h2 id="appendix-e.-open-items">Appendix E. Open items</h2>
-<ol type="1">
-<li>Appendix D (research question F8).</li>
+<ol start="2" type="1">
 <li>The security label for a value a proxy asserted (7.3 item 2). HL7’s
 v3 ObservationValue set has labels for a patient’s acquaintance and for
 a substitute decision maker; confirm the codes and which applies.</li>

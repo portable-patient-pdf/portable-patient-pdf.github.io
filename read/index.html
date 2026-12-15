@@ -17,6 +17,21 @@ href="../spec/1/">specification</a>.</p>
 are a summary for a person. The same record is attached inside the PDF
 as data. <strong>The attachments hold more than the pages: read
 them.</strong></p>
+<h2 id="try-an-example">Try a fictional record</h2>
+<p>Save <a href="https://github.com/portable-patient-pdf/portable-patient-pdf/raw/main/examples/john-tester/J02-specialist.pdf">John’s specialist PDF (J02)</a>
+as <code>patient.pdf</code> for the commands below. Expect the manifest,
+the FHIR document with four Observations and <code>source-1.pdf</code>.
+That report’s first page also appears on page 3 of the outer PDF.</p>
+<p>In <a href="https://github.com/portable-patient-pdf/portable-patient-pdf/raw/main/examples/john-tester/J03-family.pdf">the family PDF (J03)</a>,
+the helper prepared the document. The patient supplied the question.
+The Bundle carries <code>REDACTED</code>. The QuestionnaireResponse retains
+<code>PATAST</code>. There are no lab results or original reports.</p>
+<p>To test attachment reading, compare
+<a href="https://github.com/portable-patient-pdf/portable-patient-pdf/raw/main/examples/john-tester/J24a-visible.pdf">J24a (PDF)</a> and
+<a href="https://github.com/portable-patient-pdf/portable-patient-pdf/raw/main/examples/john-tester/J24b-data.pdf">J24b (PDF)</a>. Only the first prints
+the value. Both contain 91 mg/dL in the data.
+See the <a href="https://github.com/portable-patient-pdf/portable-patient-pdf/tree/main/examples/john-tester">full example guide</a> and
+<a href="https://github.com/portable-patient-pdf/portable-patient-pdf/blob/main/examples/john-tester/troubleshooting.md">troubleshooting exercises</a>.</p>
 <h2 id="check-that-it-is-one">1. Check that it is one</h2>
 <p>Parse the PDF. It is a Portable Patient PDF when its embedded files
 include <code>ppp-manifest.json</code>, or its XMP metadata declares

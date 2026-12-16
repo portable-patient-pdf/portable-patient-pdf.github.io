@@ -32,6 +32,15 @@ The Bundle carries <code>REDACTED</code>. The QuestionnaireResponse retains
 the value. Both contain 91 mg/dL in the data.
 See the <a href="https://github.com/portable-patient-pdf/portable-patient-pdf/tree/main/examples/john-tester">full example guide</a> and
 <a href="https://github.com/portable-patient-pdf/portable-patient-pdf/blob/main/examples/john-tester/troubleshooting.md">troubleshooting exercises</a>.</p>
+<h3 id="visit-plan">J25 · An appointment on one page</h3>
+<p>In <a href="https://github.com/portable-patient-pdf/portable-patient-pdf/raw/main/examples/john-tester/J25-visit.pdf">John’s visit plan (PDF)</a> the full disclosure
+follows the notes area. The first page announces attachments and gives the
+redaction status up front. For a longer file with a final disclosure, the
+notice gives its starting page. Read the whole block before sharing.</p>
+<p>Compare the questions in <code>QuestionnaireResponse</code> and both
+<code>MedicationStatement</code> entries with the page. The patient reports
+stopping tablet B. That statement alone cannot establish a prescriber’s
+decision. The blank writing space contains no answer in the data.</p>
 <h3 id="johns-request">J24 · Keep the request and its limits together</h3>
 <p>Read <strong>Why I’m sharing this</strong> on either cover. Now extract
 only <code>ppp-data.fhir.json</code>. The first Composition identifies the

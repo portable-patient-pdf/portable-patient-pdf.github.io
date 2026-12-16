@@ -392,7 +392,7 @@ id="toc-appendix-e.-open-items">Appendix E. Open items</a></li>
 </nav>
 <h1 id="portable-patient-pdf-ppp-specification-version-1">Portable
 Patient PDF (PPP): specification, version 1</h1>
-<p><strong>Status:</strong> PPP 1 draft, 2026-12-11. Feedback,
+<p><strong>Status:</strong> PPP 1 draft, 2026-12-15. Feedback,
 independent implementations, and interoperability reports are welcome.
 <strong>Schemas:</strong> <a
 href="ppp-manifest.schema.json">ppp-manifest.schema.json</a>, <a
@@ -826,15 +826,35 @@ redacted name.</p>
 <li>The cover: the title; who prepared it, for whom, and when; who it is
 written for; then the sender’s request and limits in the sender’s own
 words (5.6).</li>
-<li>The <strong>About this document</strong> block (5.2). It SHALL
-appear on the first or second page.</li>
+<li>The <strong>About this document</strong> block (5.2), unless placed
+at the end as described below.</li>
 <li>The health story, when the composition prints it.</li>
 <li>The summary: one table per printed group.</li>
 <li>The source documents’ pages, when the composition prints them.</li>
 </ol>
+<p>The writer SHALL include exactly one About block. It MAY follow the
+cover on the first or second page as above, or appear
+<strong>last</strong>, after all story, summary and source content,
+before the final page footer. For a short visit plan, the writer SHOULD
+put the block last, below any space for notes.</p>
+<p>With the final placement, the first page SHALL say the file includes
+data attachments, identify the redaction status and say that file
+details appear at the end. In a multipage file the notice SHALL give the
+page number where the block starts. The first-page notices required by
+section 10 stay on the first page. A trailing block belongs to
+writer-generated content, never to an inlined source page. Any added
+disclosure pages count in the final pagination.</p>
+<p><em>Example first-page notice:</em> “I included data files without
+redaction. About this document is at the end, on page 4.”</p>
 <h3 id="the-about-block-the-transparency-rule">5.2 The About block: the
 transparency rule</h3>
-<p>The About block is ordinary visible text. It SHALL state:</p>
+<p>The About block is ordinary visible text. A compact final block MAY
+use smaller type than the clinical text. It SHALL use at least 8 points
+with readable contrast, including linked addresses. If it does not fit,
+the writer SHALL use more space or additional pages. The location of the
+block does not change the sender’s opportunity to review the full
+disclosure before sharing.</p>
+<p>The block SHALL state:</p>
 <ol type="1">
 <li>whose record this is and who made the document, when the sender is a
 proxy. In a redacted style it says only that a person acting for the
@@ -2099,6 +2119,13 @@ normalization; the name the fonts lack shows the placeholder</td>
 <td>Transparency</td>
 <td>The About block’s groups and counts equal the manifest and the data
 file</td>
+</tr>
+<tr>
+<td>Final disclosure, when used</td>
+<td>The first page discloses the presence of attachments, states
+redaction status and locates the final block. For a multipage file the
+page number matches the actual start. The complete block follows all
+clinical content and uses at least 8 points.</td>
 </tr>
 <tr>
 <td>Format notice</td>
